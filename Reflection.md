@@ -103,7 +103,7 @@ $$
 Starting weights at 0 will always compute the same output. Starting at random values will grow too large when adding 784 of them. Initialize weights using He initialization. *He initialization draws x from the normal distribution and divide by $\sqrt{n}$. Why?
 
 #### 2026-11-21
-Each image has 10 scores like `1.2` or `-0.4`. The biggest score is the prediction. Softmax is the function that converts a score to probability. $e^{\text{some score}}$ has 2 properties:
+Each image has 10 raw scores (logits) like `1.2` or `-0.4`. The biggest score is the prediction. Softmax is the function that converts a score to probability. $e^{\text{some score}}$ has 2 properties:
 1. $e^{\text{some score}}$ is always positive, and
 2. a bigger score gives a bigger $e^{\text{some score}}$.
 
@@ -115,3 +115,12 @@ $$
 
 Subtract the biggest score from all scores to prevent the overflow:
 $$(1000, 999, 998) - 1000 = (0, -1, -2)$$
+
+#### 2026-11-22
+The log of a probability is always 0 or negative. $\ln(p)$ moves toward negative infinity as $p$ approaches 0; $\ln(1) = 0$ and $\ln(0.01) = -4.605$.
+
+Suppose a network gives probability $p_y$ to the true class of an image $y$. The loss for this image is $\text{loss} = -\ln(p_y)$ (cross-entropy loss). That's all.
+
+For a batch of $N$ images, the loss takes the average $=  \frac{1}{N} \sum_{n=1}^{N} -\ln\left(p_{n, \, y_n}\right)$.
+
+Why train on loss instead of accuracy? Accuracy does not notice slight improvements during training; it only changes when the prediction changes. The network's guess for correct class can go from 0.31 to 0.32 by tiny nudges to a weight; accuracy stays the same. Loss changes with every nudge and can answer which direction (gradient) is better. So train on loss, report accuracy.

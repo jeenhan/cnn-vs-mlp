@@ -35,7 +35,9 @@ Run the sample script then check the two grids saved in `figures/`. Each grid ha
 ```bash
 python -m scripts.look_samples
 ```
-<img src="./figures/look_mnist.png" alt="10 MNIST samples" width="49%"> <img src="./figures/look_fashion.png" alt="10 Fashion-MNIST samples" width="49%">
+
+<img src="./figures/look_mnist.png" alt="10 MNIST samples" width="49%">
+<img src="./figures/look_fashion.png" alt="10 Fashion-MNIST samples" width="49%">
 
 </td></tr></table>
 
