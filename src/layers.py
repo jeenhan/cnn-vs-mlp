@@ -25,7 +25,7 @@ def relu(x: jax.Array) -> jax.Array:
 def softmax(logits: jax.Array) -> jax.Array:
     """
     scores: (64, 10)
-    Returns (64, 10); Each row sums to 1.
+    Returns (64, 10); each row sums to 1.
     """
     logits = logits - jnp.max(logits, axis=-1, keepdims=True)
     e = jnp.exp(logits)
