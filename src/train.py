@@ -12,3 +12,17 @@ def loss_fn(params: dict, x: jax.Array, y: jax.Array) -> jax.Array:
     """
     logits = mlp_forward(params, x)
     return cross_entropy(logits, y)
+
+def sgd_update(params: dict, grads: dict, lr: float) -> dict:
+    """
+    Returns the updated model
+    """
+    return {k: params[k] - lr * grads[k] for k in params}
+
+
+def train_step(params: dict, x: jax.Array, y: jax.Array, lr: float) -> tuple[dict, jax.Array]:
+    """
+    Returns the updated model and the loss before the update
+    """
+    loss, grads = jax.value_and_grad(loss_fn)(params, x, y)
+    return sgd_update(params, grads, lr), loss

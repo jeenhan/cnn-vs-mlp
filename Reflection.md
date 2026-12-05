@@ -124,3 +124,6 @@ Suppose a network gives probability $p_y$ to the true class of an image $y$. The
 For a batch of $N$ images, the loss takes the average $=  \frac{1}{N} \sum_{n=1}^{N} -\ln\left(p_{n, \, y_n}\right)$.
 
 Why train on loss instead of accuracy? Accuracy does not notice slight improvements during training; it only changes when the prediction changes. The network's guess for correct class can go from 0.31 to 0.32 by tiny nudges to a weight; accuracy stays the same. Loss changes with every nudge and can answer which direction (gradient) is better. So train on loss, report accuracy.
+
+#### 2026-12-04
+We compute the gradient on a random batch of 64 (stochastic gradient descent). Stochastic means random.
